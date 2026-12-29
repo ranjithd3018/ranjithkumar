@@ -1,7 +1,7 @@
 aws_region = "ap-south-1"
 environment = "dev"
 project = "enterprise-app"
-owner - "cloud-infra"
+owner = "cloud-infra"
 
 resource_groups = {
 compute = {
