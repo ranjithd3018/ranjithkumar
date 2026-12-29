@@ -1,0 +1,30 @@
+name: 'testworkflow'
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  testworkflow:
+    name: 'testworkflow'
+    runs-on: ubuntu-latest
+    environment: dev
+
+    steps:
+
+    # Checkout the repository to the GitHub Actions runner
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    # AWS cred checks
+    - name: configure AWS Creds
+      uses: aws-actions/configure-aws-credentials@4.3.1
+      with:
+        role-to-assume:  ${{vars.AWS_TERRAFORM_ROLE_ARN }}
+        aws-region: ap-south-1
+
+    - name: verify AWS authentication
+      run: |
+        echo "checking AWS Auth"
+        aws sts get-caller-identity
