@@ -89,6 +89,11 @@ jobs:
         shell: bash
 
     steps:
+    - name: pwd found
+      run: |
+        echo "current directory
+        pwd
+        ls -la
     # Checkout the repository to the GitHub Actions runner
     - name: Checkout
       uses: actions/checkout@v4
