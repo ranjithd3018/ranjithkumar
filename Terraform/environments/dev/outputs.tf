@@ -1,4 +1,4 @@
-output "resouce_groups" {
+output "resource_groups" {
 value = {
 for key, group in module.resource_groups :
 key => {
