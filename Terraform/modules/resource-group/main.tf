@@ -1,4 +1,4 @@
-resource "aws_resource_group" "rgname" {
+resource "aws_resourcegroups_group" "rgname" {
 name = var.name
 description = var.description
 
