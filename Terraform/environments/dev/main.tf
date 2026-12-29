@@ -27,7 +27,7 @@ Owner = var.owner
 }
 }
 module "resouce_groups" {
-source = "../../modules/resource-groups"
+source = "../../modules/resource-group"
 
 for_each = var.resource_groups
 name = "${var.project}-${var.environment}-${each.key}"
