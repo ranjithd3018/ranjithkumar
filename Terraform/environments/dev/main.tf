@@ -3,14 +3,14 @@ required_version = ">= 1.5.0"
 
 required_providers {
 aws = {
-source = hashicorp/aws"
+source = "hashicorp/aws"
 version = "~> 5.0"
 }
 }
 }
 
 
-providers "aws" {
+provider "aws" {
 region = var.aws_region
 
 default_tags {
@@ -31,7 +31,8 @@ source = "../../modules/resource-groups"
 
 for_each = var.resource_groups
 name = "${var.project}-${var.environment}-${each.key}"
-description - each.value.resource_type_filters
+description = each.value.description
+resource_type_filters = each.value.resource_type_filters
 
 resource_tags = merge(
 {
@@ -40,7 +41,7 @@ Project = var.project
 },
 each.value.resource_tags
 )
-common_tags - local.common_tags
+common_tags = local.common_tags
 }
 
 
