@@ -106,7 +106,7 @@ jobs:
       
     - name: pwd found
       run: |
-        echo "current directory
+        echo "current directory"
         pwd
         ls -la
     # Checks that all Terraform configuration files adhere to a canonical format
