@@ -15,7 +15,7 @@ values = [value]
 })
 }
 tags = merge(
-var.common tags,
+var.common_tags,
 {
 Name = var.name
 }
