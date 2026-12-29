@@ -51,17 +51,17 @@ on:
     paths:
       - "modules/**"
       - "environments/**"
-      - ".github/workflows/terraform.yml
+      - ".github/workflows/terraform.yml"
   pull_request:
     branches:
       - main
     paths:
       - "modules/**"
       - "environments/**"
-      - ".github/workflows/terraform.yml
-workflow_dispatch:
-  inputs:
-    environment:
+      - ".github/workflows/terraform.yml"
+  workflow_dispatch:
+    inputs:
+     environment:
       description: "Select Deployment"
       required: true
       type: choice
@@ -75,13 +75,13 @@ permissions:
   contents: read
   id-token: write
 concurrency:
-  group: terrform-${{ github.event_name == "workflow_dispatch" && inputs.environment || 'dev' }}
+  group: terraform-${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'dev' }}
   cancel-in-progress: false
 jobs:
   terraform:
     name: 'Terraform'
     runs-on: ubuntu-latest
-    environment: ${{ github.event_name == "workflow_dispatch" && inputs.environment || 'dev' }}
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'dev' }}
 
     # Use the Bash shell regardless whether the GitHub Actions runner is ubuntu-latest, macos-latest, or windows-latest
     defaults:
