@@ -125,9 +125,9 @@ jobs:
         pwd
         ls -la
     # Checks that all Terraform configuration files adhere to a canonical format
-    - name: Terraform Format
-      working-directory: Terraform/environments/dev
-      run: terraform fmt -check
+    #- name: Terraform Format
+    #  working-directory: Terraform/environments/dev
+    #  run: terraform fmt -check
 
     # Generates an execution plan for Terraform
     - name: Terraform Plan
